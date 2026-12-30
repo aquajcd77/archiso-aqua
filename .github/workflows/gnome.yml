@@ -1,0 +1,56 @@
+name: Build ISO Aqua GNOME
+
+# Só manual: nada corre em push/PR. Release também só manual
+# (workflow_dispatch) e, por agora, nem sequer há job de release —
+# só artefacto do workflow. NÃO correr ainda sem decisão de José.
+"on":
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+      # mkarchiso precisa de loop devices / mounts.
+      # TODO: confirmar se --privileged chega nos runners do GitHub;
+      # build em CI ainda NÃO provado.
+      options: --privileged
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instalar archiso
+        run: |
+          pacman -Syu --noconfirm archiso git
+
+      - name: Sincronizar branding e skel
+        # Os repos irmãos (branding-aqua, gnome-aqua) não existem no CI;
+        # o script avisa e continua. TODO: decidir como os trazer
+        # (checkout de repos irmãos) antes de um build a sério.
+        run: ./sincronizar.sh
+
+      - name: Construir ISO com mkarchiso
+        run: |
+          mkdir -p out
+          mkarchiso -v -w /tmp/archiso-work -o out .
+
+      - name: Verificar tamanho (< 2 GB)
+        run: |
+          limite=$((2 * 1024 * 1024 * 1024))
+          falhou=0
+          for iso in out/*.iso; do
+            tamanho=$(stat -c%s "$iso")
+            echo "$iso: $tamanho bytes (limite: $limite)"
+            if [ "$tamanho" -ge "$limite" ]; then
+              echo "::error::$iso tem $tamanho bytes, acima do limite de 2 GB"
+              falhou=1
+            fi
+          done
+          exit "$falhou"
+
+      - name: Guardar artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: aqua-gnome-iso
+          path: out/*.iso
+          if-no-files-found: error
