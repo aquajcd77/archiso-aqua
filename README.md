@@ -7,7 +7,7 @@ imagem ISO; branding e configuração do GNOME vivem nos repos irmãos
 
 ## Estado (honesto)
 
-- Perfil preparado **localmente**. Nada foi publicado.
+- Perfil **publicado** na org aquajcd77 (2026-12-30).
 - **Build completo NÃO provado**: nenhum ISO foi construído a partir
   deste perfil, e arranque/instalação não foram testados.
 - O workflow de CI (`.github/workflows/gnome.yml`) está escrito mas
