@@ -1,0 +1,41 @@
+# Pacotes do perfil Aqua (x86_64).
+#
+# NOTA Calamares: o Calamares NÃO está nos repositórios oficiais do Arch
+# (core/extra/multilib). Não está listado aqui de propósito: incluí-lo
+# exige AUR ou repositório próprio, decisão pendente (ver README).
+# Sem instalador gráfico, este perfil é uma imagem live de prova.
+
+# --- Base, independente do ambiente de trabalho ---
+base
+linux
+linux-firmware
+mkinitcpio
+mkinitcpio-archiso
+syslinux
+grub
+efibootmgr
+networkmanager
+sudo
+intel-ucode
+amd-ucode
+mesa
+
+# --- Áudio (PipeWire) ---
+pipewire
+pipewire-pulse
+wireplumber
+
+# --- GNOME (primeira prova; secção substituível por outro desktop) ---
+# TODO: verificar nomes contra os repos na altura do build.
+# gnome-terminal pode ter sido substituído por ptyxis como terminal
+# por omissão do GNOME; confirmar antes do primeiro build.
+gnome-shell
+gdm
+gnome-control-center
+nautilus
+gnome-terminal
+gnome-text-editor
+gnome-keyring
+gvfs
+xdg-user-dirs
+noto-fonts
