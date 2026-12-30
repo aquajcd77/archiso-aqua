@@ -1,0 +1,7 @@
+root:x:0:root
+wheel:x:998:aqua
+audio:x:995:aqua
+video:x:985:aqua
+storage:x:988:aqua
+network:x:90:aqua
+aqua:x:1000:
